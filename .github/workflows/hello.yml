@@ -8,6 +8,10 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
+            - name: Use Secret
+              run: echo "Secret is Configured"
+              env:
+                  MY_SECRET: ${{secrets.MY_SECRET}}
             - uses: actions/checkout@v4
             - uses: actions/setup-python@v5
               with:
